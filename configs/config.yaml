@@ -1,0 +1,67 @@
+paths:
+  raw_data: data/raw/train_data.parquet
+  raw_labels: data/raw/train_labels.csv
+  features: data/processed/features.parquet
+  incoming: data/incoming
+  reports: reports
+mlflow:
+  tracking_uri: http://127.0.0.1:5000
+  experiment: credit_default_pd
+  monitoring_experiment: credit_default_pd_monitoring
+  model_name: credit_default_pd
+data:
+  id_col: customer_ID
+  date_col: S_2
+  target_col: target
+  categorical: [B_30, B_38, D_114, D_116, D_117, D_120, D_126, D_63, D_64, D_66, D_68]
+  split:
+    mode: stratified
+    valid_size: 0.15
+    test_size: 0.15
+    seed: 42
+lightgbm:
+  params:
+    objective: binary
+    learning_rate: 0.03
+    num_leaves: 64
+    feature_fraction: 0.5
+    bagging_fraction: 0.8
+    bagging_freq: 1
+    min_data_in_leaf: 50
+    seed: 42
+    verbosity: -1
+  num_boost_round: 1500
+  early_stopping_rounds: 100
+scorecard:
+  n_bins: 10
+  iv_min: 0.02
+  max_features: 30
+  base_score: 600
+  base_odds: 50
+  pdo: 20
+  C: 1.0
+gate:
+  min_auc: 0.75
+  min_ks: 0.40
+  max_calibration_excess_gap: 0.02
+  max_portfolio_pd_error: 0.02
+  max_generalisation_gap: 0.10
+  min_uplift_vs_champion: 0.002
+monitoring:
+  psi_watch: 0.10
+  psi_retrain: 0.25
+  watch_amber_features: 5
+  max_red_features: 10
+  min_auc_floor: 0.72
+  reference_rows: 20000
+  reference_features: 100
+  top_n_features: 15
+serving:
+  alias: champion
+  reload_seconds: 60
+  top_reasons: 4
+  risk_bands:
+    - {name: A, min_score: 640}
+    - {name: B, min_score: 600}
+    - {name: C, min_score: 560}
+    - {name: D, min_score: -1000}
