@@ -1,0 +1,35 @@
+# Local environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Local data and generated outputs
+data/raw/*
+data/processed/*
+data/incoming/*
+!data/**/.gitkeep
+reports/*
+!reports/.gitkeep
+mlruns/
+mlartifacts/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Model artifacts
+*.pkl
+*.joblib
+*.model
+*.parquet
+*.csv
+!data/**/.gitkeep
